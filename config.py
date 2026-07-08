@@ -1,0 +1,9 @@
+SECRET_KEY = "c340c698d44ef79547a86116caada38dbbfd8b55fa644fe077b34efb2a716b5d"
+
+SQLALCHEMY_DATABASE_URI = "sqlite:///trek.db"
+
+SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+
+
+print('configured')
