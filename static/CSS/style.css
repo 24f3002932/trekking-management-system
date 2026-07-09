@@ -1,0 +1,14 @@
+.list-group-item{
+    border: none;
+    padding: 14px 20px;
+    font-weight: 500;
+}
+
+.list-group-item:hover{
+    background:#0d6efd;
+    color:#fff;
+}
+
+.border-end{
+    min-height:100vh;
+}
