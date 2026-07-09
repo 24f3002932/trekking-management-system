@@ -38,21 +38,21 @@ def login():
             session['user_id'] = user.id
             session['user_role'] = user.role
             session['user_name'] = user.name
-            flash('Login successful!', 'success')
+            #flash('Login successful!', 'success')
             return redirect('/user/dashboard')
         
         if user.role == 'staff' and user.check_password(password) and user.is_approved:
             session['user_id'] = user.id
             session['user_role'] = user.role
             session['user_name'] = user.name
-            flash('Login successful!', 'success')
+            #flash('Login successful!', 'success')
             return redirect('/staff/dashboard')
         
         if user.role == 'admin' and user.check_password(password):
             session['user_id'] = user.id
             session['user_role'] = user.role
             session['user_name'] = user.name
-            flash('Login successful!', 'success')
+            #flash('Login successful!', 'success')
             return redirect('/admin/dashboard')
     return render_template('auth/login.html')
 
