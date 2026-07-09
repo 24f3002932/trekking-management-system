@@ -10,6 +10,7 @@ from models import db, User
 db.init_app(app)
 
 from routes.auth import auth_bp
+from routes.admin import admin_bp
 
 with app.app_context():
     db.create_all()
@@ -25,6 +26,7 @@ with app.app_context():
         db.session.commit()
 
 app.register_blueprint(auth_bp)
+app.register_blueprint(admin_bp)
 
 if __name__ == "__main__":
 

@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{% if trek %}
+Edit Trek
+{% else %}
+Add Trek
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+
+<h2>
+
+{% if trek %}
+Edit Trek
+{% else %}
+Add Trek
+{% endif %}
+
+</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+<label>Name</label>
+<input type="text" name="name" class="form-control"
+value="{{ trek.name if trek else '' }}" required>
+</div>
+
+<div class="mb-3">
+<label>Location</label>
+<input type="text" name="location" class="form-control"
+value="{{ trek.location if trek else '' }}" required>
+</div>
+
+<div class="mb-3">
+<label>Difficulty</label>
+
+<select name="difficulty" class="form-select">
+
+<option value="Easy">Easy</option>
+<option value="Moderate">Moderate</option>
+<option value="Hard">Hard</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+<label>Duration (Days)</label>
+<input type="number" name="duration"
+class="form-control"
+value="{{ trek.duration if trek else '' }}">
+</div>
+
+<div class="mb-3">
+<label>Available Slots</label>
+<input type="number" name="available_slots"
+class="form-control"
+value="{{ trek.available_slots if trek else '' }}">
+</div>
+
+<div class="mb-3">
+<label>Start Date</label>
+<input type="date" name="start_date"
+class="form-control"
+value="{{ trek.start_date if trek else '' }}">
+</div>
+
+<div class="mb-3">
+<label>End Date</label>
+<input type="date" name="end_date"
+class="form-control"
+value="{{ trek.end_date if trek else '' }}">
+</div>
+
+<div class="mb-3">
+<label>Description</label>
+
+<textarea
+name="description"
+class="form-control">{{ trek.description if trek else '' }}</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>Status</label>
+
+<select
+name="status"
+class="form-select">
+
+<option>Pending</option>
+<option>Approved</option>
+<option>Open</option>
+<option>Closed</option>
+<option>Completed</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Assign Staff</label>
+
+<select
+name="staff_id"
+class="form-select">
+
+<option value="">None</option>
+
+{% for staff in staff_members %}
+
+<option
+value="{{ staff.id }}"
+{% if trek and trek.staff_id==staff.id %}
+selected
+{% endif %}
+>
+
+{{ staff.name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<button class="btn btn-success">
+
+Save Trek
+
+</button>
+
+<a href="/admin/manage-treks"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+{% endblock %}
