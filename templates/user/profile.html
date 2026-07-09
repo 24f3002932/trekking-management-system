@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+<div class="row">
+{% include "user/navbar.html" %}
+<div class="col-md-10">
+<h2>My Profile</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Name</label>
+
+<input
+type="text"
+name="name"
+class="form-control"
+value="{{ user.name }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+class="form-control"
+value="{{ user.email }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+    <label>Current Password</label>
+
+    <input
+        type="password"
+        name="old_password"
+        class="form-control"
+        autocomplete="off">
+
+</div>
+
+<div class="mb-3">
+
+    <label>New Password</label>
+
+    <input
+        type="password"
+        name="new_password"
+        class="form-control">
+
+    <small class="text-muted">
+        Leave both password fields empty if you don't want to change your password.
+    </small>
+
+</div>
+
+<button class="btn btn-success">
+
+Update Profile
+
+</button>
+
+</form>
+</div>
+</div>
+{% endblock %}
