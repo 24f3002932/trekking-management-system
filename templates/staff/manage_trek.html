@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Manage Trek
+{% endblock %}
+
+{% block content %}
+<div class="row">
+{% include "staff/navbar.html" %}
+<div class="col-md-10">
+<h2>Manage Trek</h2>
+
+<hr>
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label class="form-label">
+
+Trek Name
+
+</label>
+
+<input
+type="text"
+class="form-control"
+value="{{ trek.name }}"
+readonly>
+
+</div>
+
+<div class="col-md-6">
+
+<label class="form-label">
+
+Location
+
+</label>
+
+<input
+type="text"
+class="form-control"
+value="{{ trek.location }}"
+readonly>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>
+
+Available Slots
+
+</label>
+
+<input
+type="number"
+name="available_slots"
+class="form-control"
+value="{{ trek.available_slots }}">
+
+</div>
+
+<div class="col-md-6">
+
+<label>
+
+Status
+
+</label>
+
+<select
+name="status"
+class="form-select">
+
+<option
+{% if trek.status=="Open" %}selected{% endif %}>
+Open
+</option>
+
+<option
+{% if trek.status=="Close" %}selected{% endif %}>
+Close
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<br>
+
+<button class="btn btn-success">
+
+Update Trek
+
+</button>
+
+</form>
+
+<hr>
+
+<h3>
+
+Participants
+
+</h3>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>User ID</th>
+
+<th>Booking Date</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for booking in participants %}
+
+<tr>
+
+<td>{{ booking.id }}</td>
+
+<td>{{ booking.user.name }}</td>
+
+<td>{{ booking.booking_date }}</td>
+
+<td>{{ booking.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+</div>
+</div>
+{% endblock %}
