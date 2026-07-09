@@ -7,12 +7,10 @@ admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 @admin_bp.route("/dashboard")
 def dashboard():
 
-    # Check Login
     if "user_id" not in session:
         flash("Please log in.", "danger")
         return redirect("/login")
 
-    # Check Admin
     if session["user_role"] != "admin":
         flash("Access denied.", "danger")
         return redirect("/login")
@@ -263,3 +261,26 @@ def toggle_user_blacklist(id):
     flash("User status updated successfully.", "success")
 
     return redirect("/admin/manage-users")
+
+# Manage bookings
+@admin_bp.route("/bookings")
+def bookings():
+
+    if "user_id" not in session:
+        return redirect("/login")
+
+    if session["user_role"] != "admin":
+        return redirect("/login")
+
+    search = request.args.get("search")
+    bookings = Booking.query
+
+    if search:
+        bookings = bookings.join(User).join(Trek).filter(
+            (User.name.ilike(f"%{search}%")) |
+            (Trek.name.ilike(f"%{search}%"))
+        )
+
+    bookings = bookings.all()
+
+    return render_template("admin/bookings.html", bookings=bookings)

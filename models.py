@@ -52,4 +52,4 @@ class Booking(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     trek_id = db.Column(db.Integer, db.ForeignKey('treks.id'), nullable=False)
     booking_date = db.Column(db.DateTime, default=datetime.utcnow)
-    status = db.Column(db.String(20), nullable=False, default='pending')  # pending, confirmed, cancelled
+    status = db.Column(db.String(20), nullable=False, default='Booked')  # pending, confirmed, cancelled
