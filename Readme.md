@@ -67,7 +67,6 @@ trekking_management/
 │   ├── staff/
 │   ├── user/
 │   ├── base.html
-│   └── layout.html
 │
 ├── static/
 │   ├── css/
