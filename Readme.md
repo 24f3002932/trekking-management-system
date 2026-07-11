@@ -182,33 +182,9 @@ http://127.0.0.1:5000
 
 ---
 
-## 📷 Screenshots
-
-Add screenshots of:
-
-- Login
-- Admin Dashboard
-- Manage Treks
-- Staff Dashboard
-- User Dashboard
-- Booking Page
-
----
-
-## 📖 Future Improvements
-
-- Email notifications
-- Trek image uploads
-- Trek reviews and ratings
-- Online payment integration
-- Analytics dashboard
-- REST API support
-
----
-
 ## 👨‍💻 Author
 
-**Aman Singh**
+**Divyanshu Singh**
 
 B.Tech Computer Science Engineering
 
