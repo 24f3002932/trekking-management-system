@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
     <meta charset="UTF-8">
@@ -15,33 +14,20 @@
 </head>
 
 <body>
-
-    <!--{% include 'layout.html' %}-->
-
     <div class="container mt-4">
 
         {% with messages = get_flashed_messages(with_categories=true) %}
-
             {% if messages %}
-
                 {% for category, message in messages %}
-
                     <div class="alert alert-{{ category }}">
                         {{ message }}
                     </div>
-
                 {% endfor %}
-
             {% endif %}
-
         {% endwith %}
 
         {% block content %}
-
         {% endblock %}
-
     </div>
-
 </body>
-
 </html>

@@ -22,13 +22,21 @@ def dashboard():
     total_users = User.query.filter_by(role="user").count()
 
     total_bookings = Booking.query.count()
+    
+    recent_bookings = (
+        Booking.query
+        .order_by(Booking.booking_date.desc())
+        .limit(5)
+        .all()
+    )
 
     return render_template(
         "admin/dashboard.html",
         total_treks=total_treks,
         total_staff=total_staff,
         total_users=total_users,
-        total_bookings=total_bookings)
+        total_bookings=total_bookings,
+        recent_bookings=recent_bookings)
 
 # Manage Treks
 @admin_bp.route("/manage-treks")

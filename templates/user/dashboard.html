@@ -10,110 +10,72 @@ User Dashboard
     <div class="col-md-10">
         <h2>Available Treks</h2>
         <form method="GET" class="row mb-4">
-
             <div class="col-md-4">
-
                 <input type="text" name="search" class="form-control" placeholder="Search Trek">
-
             </div>
-
             <div class="col-md-3">
-
                 <select name="difficulty" class="form-select">
-
                     <option value="">
                         All Difficulty
                     </option>
-
                     <option value="Easy">
                         Easy
                     </option>
-
                     <option value="Moderate">
                         Moderate
                     </option>
-
                     <option value="Hard">
                         Hard
                     </option>
-
                 </select>
-
             </div>
-
             <div class="col-md-3">
-
                 <input type="text" name="location" class="form-control" placeholder="Location">
-
             </div>
-
             <div class="col-md-2">
-
                 <button class="btn btn-primary w-100">
-
                     Filter
-
                 </button>
-
             </div>
-
         </form>
         
         <table class="table table-bordered">
-
             <thead class="table-dark">
-
                 <tr>
-
                     <th>Name</th>
                     <th>Location</th>
                     <th>Difficulty</th>
                     <th>Slots</th>
                     <th>Status</th>
                     <th>Action</th>
-
                 </tr>
-
             </thead>
-
             <tbody>
 
                 {% for trek in treks %}
-
                 <tr>
-
                     <td>{{ trek.name }}</td>
                     <td>{{ trek.location }}</td>
                     <td>{{ trek.difficulty }}</td>
                     <td>{{ trek.available_slots }}</td>
                     <td>{{ trek.status }}</td>
-
                     <td>
 
                         {% if trek.id in booked_treks %}
-
                         <span class="badge bg-success">
                             Already Booked
                         </span>
-
                         {% else %}
 
                         <a href="/user/book-trek/{{ trek.id }}" class="btn btn-success btn-sm">
-
                             Book
-
                         </a>
 
                         {% endif %}
-
                     </td>
-
                 </tr>
-
                 {% endfor %}
-
             </tbody>
-
         </table>
     </div>
 </div>

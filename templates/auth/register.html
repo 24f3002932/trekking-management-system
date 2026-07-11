@@ -5,112 +5,66 @@ Register
 {% endblock %}
 
 {% block content %}
-{% include 'layout.html' %}
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            Trekking Management
+        </a>
+
+        {% if session.get('user_id') %}
+            <a href="/logout" class="btn btn-danger btn-sm">
+                Logout
+            </a>
+        {% endif %}
+
+    </div>
+</nav>
 <br>
 
 <div class="row justify-content-center">
-
     <div class="col-md-5">
-
         <div class="card">
-
             <div class="card-header text-center">
-
                 <h3>Register</h3>
-
             </div>
-
             <div class="card-body">
-
                 <form method="POST">
-
                     <div class="mb-3">
-
                         <label>Name</label>
-
-                        <input
-                            type="text"
-                            name="name"
-                            class="form-control"
-                            required>
-
+                        <input type="text" name="name" class="form-control" required>
                     </div>
-
                     <div class="mb-3">
-
                         <label>Email</label>
-
-                        <input
-                            type="email"
-                            name="email"
-                            class="form-control"
-                            required>
-
+                        <input type="email" name="email" class="form-control" required>
                     </div>
-
                     <div class="mb-3">
-
                         <label>Password</label>
-
-                        <input
-                            type="password"
-                            name="password"
-                            class="form-control"
-                            required>
-
+                        <input type="password" name="password" class="form-control" required>
                     </div>
-
                     <div class="mb-3">
-
                         <label>Register As</label>
-
-                        <select
-                            name="role"
-                            class="form-select"
-                            required>
-
+                        <select name="role" class="form-select" required>
                             <option value="user">
-
                                 Trekker
-
                             </option>
-
                             <option value="staff">
-
                                 Trek Staff
-
                             </option>
-
                         </select>
-
                     </div>
 
                     <button class="btn btn-success w-100">
-
                         Register
-
                     </button>
-
                 </form>
-
             </div>
-
             <div class="card-footer text-center">
-
                 Already have an account?
-
                 <a href="/login">
-
                     Login
-
                 </a>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
-
 {% endblock %}

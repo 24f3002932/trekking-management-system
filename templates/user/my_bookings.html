@@ -11,57 +11,35 @@ My Bookings
 <h2>My Bookings</h2>
 
 <table class="table table-bordered">
-
     <thead class="table-dark">
-
         <tr>
-
             <th>Trek</th>
             <th>Booking Date</th>
             <th>Status</th>
             <th>Action</th>
-
         </tr>
-
     </thead>
-
     <tbody>
-
+        
         {% for booking in bookings %}
-
         <tr>
-
             <td>{{ booking.trek.name }}</td>
-
             <td>{{ booking.booking_date }}</td>
-
             <td>{{ booking.status }}</td>
-
             <td>
 
                 {% if booking.status == "Booked" %}
-
                 <a href="/user/cancel-booking/{{ booking.id }}"
                    class="btn btn-danger btn-sm">
-
                     Cancel
-
                 </a>
-
                 {% else %}
-
                     -
-
                 {% endif %}
-
             </td>
-
         </tr>
-
         {% endfor %}
-
     </tbody>
-
 </table>
 </div>
 </div>

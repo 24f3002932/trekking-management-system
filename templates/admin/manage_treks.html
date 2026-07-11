@@ -6,103 +6,60 @@ Manage Treks
 
 {% block content %}
 <div class="row">
-{% include "admin/navbar.html" %}
-<div class="col-md-10">
-<h2>Manage Treks</h2>
-
-<form method="GET" class="row mb-3">
-
-    <div class="col-md-6">
-
-        <input
-            type="text"
-            name="search"
-            class="form-control"
-            placeholder="Search Trek">
-
-    </div>
-
-    <div class="col-md-2">
-
-        <button class="btn btn-primary">
-
-            Search
-
-        </button>
-
-    </div>
-
-    <div class="col-md-4 text-end">
-
-        <a href="/admin/add-trek"
-           class="btn btn-success">
-
-            Add Trek
-
-        </a>
-
-    </div>
-
-</form>
-
-<table class="table table-bordered">
-
-    <thead>
-
-        <tr>
-
-            <th>ID</th>
-            <th>Name</th>
-            <th>Location</th>
-            <th>Difficulty</th>
-            <th>Slots</th>
-            <th>Status</th>
-            <th>Action</th>
-
-        </tr>
-
-    </thead>
-
-    <tbody>
-
-        {% for trek in treks %}
-
-        <tr>
-
-            <td>{{ trek.id }}</td>
-            <td>{{ trek.name }}</td>
-            <td>{{ trek.location }}</td>
-            <td>{{ trek.difficulty }}</td>
-            <td>{{ trek.available_slots }}</td>
-            <td>{{ trek.status }}</td>
-
-            <td>
-
-                <a href="/admin/edit-trek/{{ trek.id }}"
-                   class="btn btn-warning btn-sm">
-
-                    Edit
-
+    {% include "admin/navbar.html" %}
+    <div class="col-md-10">
+        <h2>Manage Treks</h2>
+        <form method="GET" class="row mb-3">
+            <div class="col-md-6">
+                <input type="text" name="search" class="form-control" placeholder="Search Trek">
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary">
+                    Search
+                </button>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="/admin/add-trek" class="btn btn-success">
+                    Add Trek
                 </a>
+            </div>
+        </form>
 
-                <a href="/admin/delete-trek/{{ trek.id }}"
-                   class="btn btn-danger btn-sm">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Difficulty</th>
+                    <th>Slots</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
 
-                    Delete
+                {% for trek in treks %}
+                <tr>
+                    <td>{{ trek.id }}</td>
+                    <td>{{ trek.name }}</td>
+                    <td>{{ trek.location }}</td>
+                    <td>{{ trek.difficulty }}</td>
+                    <td>{{ trek.available_slots }}</td>
+                    <td>{{ trek.status }}</td>
+                    <td>
+                        <a href="/admin/edit-trek/{{ trek.id }}" class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
 
-                </a>
-
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </tbody>
-
-</table>
+                        <a href="/admin/delete-trek/{{ trek.id }}" class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
-
-</div>
-
 {% endblock %}

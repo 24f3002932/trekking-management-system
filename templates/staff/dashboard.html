@@ -6,153 +6,85 @@ Staff Dashboard
 
 {% block content %}
 <div class="row">
-{% include "staff/navbar.html" %}
-<div class="col-md-10">
-<h2>
+    {% include "staff/navbar.html" %}
+    <div class="col-md-10">
+        <h2>
+            Welcome,
+            {{ session['user_name'] }}!
+        </h2>
+        <hr>
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5>
+                            Assigned Treks
 
-Welcome,
-{{ session['user_name'] }}!
-
-</h2>
-
-<hr>
-
-<div class="row mb-4">
-
-    <div class="col-md-3">
-
-        <div class="card text-center">
-
-            <div class="card-body">
-
-                <h5>
-
-Assigned Treks
-
-</h5>
-
-<h2>
-
-{{ total_treks }}
-
-</h2>
-
+                        </h5>
+                        <h2>
+                            {{ total_treks }}
+                        </h2>
+                    </div>
+                </div>
             </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-3">
-
-        <div class="card text-center">
-
-            <div class="card-body">
-
-                <h5>
-
-Participants
-
-</h5>
-
-<h2>
-
-{{ total_participants }}
-
-</h2>
-
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5>
+                            Participants
+                        </h5>
+                        <h2>
+                            {{ total_participants }}
+                        </h2>
+                    </div>
+                </div>
             </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-3">
-
-        <div class="card text-center">
-
-            <div class="card-body">
-
-                <h5>
-
-Open Treks
-
-</h5>
-
-<h2>
-
-{{ open_treks }}
-
-</h2>
-
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5>
+                            Open Treks
+                        </h5>
+                        <h2>
+                            {{ open_treks }}
+                        </h2>
+                    </div>
+                </div>
             </div>
-
         </div>
+        <h4>
+            My Treks
+        </h4>
 
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Start Date</th>
+                    <th>Slots</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for trek in assigned_treks %}
+                <tr>
+                    <td>{{ trek.name }}</td>
+                    <td>{{ trek.location }}</td>
+                    <td>{{ trek.start_date }}</td>
+                    <td>{{ trek.available_slots }}</td>
+                    <td>{{ trek.status }}</td>
+                    <td>
+                        <a href="/staff/manage-trek/{{ trek.id }}" class="btn btn-primary btn-sm">
+                            Manage
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
-
-</div>
-
-
-
-<h4>
-
-My Treks
-
-</h4>
-
-<table class="table table-bordered">
-
-<thead>
-
-<tr>
-
-<th>Name</th>
-<th>Location</th>
-<th>Start Date</th>
-<th>Slots</th>
-<th>Status</th>
-<th>Action</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-{% for trek in assigned_treks %}
-
-<tr>
-
-<td>{{ trek.name }}</td>
-
-<td>{{ trek.location }}</td>
-
-<td>{{ trek.start_date }}</td>
-
-<td>{{ trek.available_slots }}</td>
-
-<td>{{ trek.status }}</td>
-
-<td>
-
-<a
-href="/staff/manage-trek/{{ trek.id }}"
-class="btn btn-primary btn-sm">
-
-Manage
-
-</a>
-
-</td>
-
-</tr>
-
-{% endfor %}
-
-</tbody>
-
-</table>
-</div>
 </div>
 {% endblock %}
