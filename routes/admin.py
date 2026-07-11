@@ -208,6 +208,24 @@ def approve_staff(id):
 
     return redirect("/admin/manage-staff")
 
+# Reject staff
+@admin_bp.route("/reject-staff/<int:id>")
+def reject_staff(id):
+
+    if "user_id" not in session:
+        return redirect("/login")
+
+    if session["user_role"] != "admin":
+        return redirect("/login")
+
+    staff = User.query.get_or_404(id)
+    db.session.delete(staff)
+    db.session.commit()
+
+    flash("staff Deleted Successfully", "success")
+
+    return redirect("/admin/manage-treks")
+
 # Blacklist staff
 @admin_bp.route("/toggle-blacklist/<int:id>")
 def toggle_blacklist(id):
