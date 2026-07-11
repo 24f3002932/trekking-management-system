@@ -6,8 +6,8 @@ app = Flask(__name__)
 app.config.from_object(config)
 
 from models import db, User
-
 db.init_app(app)
+
 
 from routes.auth import auth_bp
 from routes.admin import admin_bp
